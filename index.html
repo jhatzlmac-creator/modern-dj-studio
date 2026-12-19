@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NEON DECK — Digital DJ</title>
+<style>
+:root{color-scheme:dark;--bg:#090b12;--panel:#111522;--muted:#8790a7;--line:#252c40;--left:#42f5c5;--right:#df67ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 18% 0%,#12332e 0,transparent 36%),radial-gradient(ellipse at 88% 0%,#2a1238 0,transparent 34%),var(--bg);color:#f5f7ff;font:15px/1.45 Inter,ui-sans-serif,system-ui,Arial}
+header{display:flex;justify-content:space-between;align-items:center;padding:20px 3vw;border-bottom:1px solid var(--line);background:#090b12c9;position:sticky;top:0;z-index:3;backdrop-filter:blur(16px)}
+.logo{font-weight:900;letter-spacing:.18em}.logo span{color:var(--left)}.topright{color:var(--muted);font-size:12px}
+main{max-width:1500px;margin:auto;padding:22px 2vw 42px}.decks{display:grid;grid-template-columns:1fr 1fr;gap:18px}.deck{background:linear-gradient(160deg,#141b27,#0e121d);border:1px solid var(--line);border-radius:18px;padding:20px;min-width:0;box-shadow:0 18px 60px #0005}.deck.left{--accent:var(--left);--glow:#42f5c522}.deck.right{--accent:var(--right);--glow:#df67ff22}.deckhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.deckname{font-size:12px;letter-spacing:.2em;color:var(--accent);font-weight:900}.status{font-size:11px;color:var(--muted);border:1px solid var(--line);padding:5px 9px;border-radius:20px}
+.drop{border:1px dashed color-mix(in srgb,var(--accent),transparent 40%);border-radius:12px;padding:18px;text-align:center;background:var(--glow);cursor:pointer;color:#dce4f4}.drop strong{display:block;color:var(--accent);margin-bottom:4px}.drop small{color:var(--muted)}
+input[type=file]{display:none}.track{display:flex;justify-content:space-between;gap:12px;align-items:center;margin:15px 0}.trackname{font-weight:750;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.time{font-variant-numeric:tabular-nums;color:var(--muted);font-size:12px}
+.wave{height:92px;display:flex;align-items:center;gap:2px;padding:8px 0;border-bottom:1px solid var(--line);overflow:hidden}.wave i{display:block;flex:1;min-width:2px;border-radius:4px;background:var(--accent);opacity:.72;height:var(--h);box-shadow:0 0 8px var(--glow)}
+.progress{width:100%;accent-color:var(--accent);margin:10px 0}
+.transport{display:flex;gap:9px;align-items:center;margin:10px 0 18px}.btn{border:1px solid var(--line);background:#1b2232;color:#fff;padding:10px 14px;border-radius:10px;cursor:pointer;font-weight:700}.btn:hover{border-color:var(--accent);color:var(--accent)}.btn.main{background:var(--accent);color:#07110f;border:0;min-width:95px}.btn:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:15px}.metric{background:#0b0f19;border:1px solid var(--line);border-radius:10px;padding:10px}.metric label,.control label{display:block;font-size:10px;letter-spacing:.13em;color:var(--muted);text-transform:uppercase;margin-bottom:5px}.metric input{width:100%;background:transparent;color:#fff;border:0;font-size:19px;font-weight:800;min-width:0}
+.controls{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.control{background:#0b0f19;border:1px solid var(--line);border-radius:10px;padding:11px}.control input{width:100%;accent-color:var(--accent)}.val{float:right;color:var(--accent);font-variant-numeric:tabular-nums}
+.lyrics{margin-top:14px}.lyrics label{display:block;color:var(--muted);font-size:11px;letter-spacing:.14em;margin-bottom:7px}.lyrics textarea{width:100%;height:88px;resize:vertical;background:#0b0f19;border:1px solid var(--line);border-radius:10px;color:#eaf0ff;padding:11px;font:13px/1.5 inherit}
+.mixer{margin-top:18px;background:linear-gradient(120deg,#12201f,#1d1325);border:1px solid var(--line);border-radius:18px;padding:20px}.mixhead{display:flex;justify-content:space-between;align-items:center}.mixhead h2{margin:0;font-size:14px;letter-spacing:.15em}.mixrow{display:grid;grid-template-columns:1fr minmax(220px,2fr) 1fr;gap:22px;align-items:center;margin-top:18px}.master{display:flex;gap:10px;align-items:center}.master span{font-size:11px;color:var(--muted);white-space:nowrap}.master input{width:100%;accent-color:#c3a2ff}.cross{text-align:center}.cross input{width:100%;accent-color:#d6b3ff}.cross small{display:flex;justify-content:space-between;color:var(--muted);font-size:10px}.keys{margin-top:14px;color:var(--muted);font-size:12px;text-align:center}.keys kbd{background:#222a3c;border:1px solid #38415a;border-radius:5px;padding:3px 6px;color:#fff;margin:0 2px}
+footer{text-align:center;color:#657087;font-size:11px;padding:22px}
+@media(max-width:850px){.decks{grid-template-columns:1fr}.mixrow{grid-template-columns:1fr}.master{max-width:none}}
+</style>
+</head>
+<body>
+<header><div class="logo">NEON<span>DECK</span></div><div class="topright">DIGITAL DJ MIXER · LOCAL AUDIO</div></header>
+<main>
+<div class="decks">
+<section class="deck left" id="deckA">
+<div class="deckhead"><div class="deckname">01 / DECK A</div><div class="status" id="statusA">READY</div></div>
+<label class="drop" for="fileA"><strong>＋ TRACK LADEN</strong><small>MP3, WAV, OGG · Datei auswählen oder hier ablegen</small></label><input id="fileA" type="file" accept="audio/*">
+<div class="track"><div class="trackname" id="nameA">Kein Track geladen</div><div class="time" id="timeA">00:00 / 00:00</div></div>
+<div class="wave" id="waveA"></div><input class="progress" id="seekA" type="range" min="0" max="1000" value="0">
+<div class="transport"><button class="btn main" id="playA">▶ PLAY</button><button class="btn" id="cueA">CUE</button><button class="btn" id="stopA">■ STOP</button></div>
+<div class="metrics"><div class="metric"><label>BPM</label><input id="bpmA" type="number" min="40" max="240" value="120"></div><div class="metric"><label>Pitch</label><input id="pitchA" type="number" value="0" step=".1" min="-16" max="16"></div><div class="metric"><label>Speed</label><input id="speedA" value="100%" readonly></div></div>
+<div class="controls">
+<div class="control"><label>Bass <span class="val" id="bassAv">0 dB</span></label><input id="bassA" type="range" min="-12" max="12" value="0"></div>
+<div class="control"><label>Mid <span class="val" id="midAv">0 dB</span></label><input id="midA" type="range" min="-12" max="12" value="0"></div>
+<div class="control"><label>Treble <span class="val" id="trebleAv">0 dB</span></label><input id="trebleA" type="range" min="-12" max="12" value="0"></div>
+</div>
+<div class="lyrics"><label>TRACK A · NOTIZEN / SONGTEXT</label><textarea placeholder="Hier Text oder Notizen zu Track A eintragen …"></textarea></div>
+<audio id="audioA" preload="metadata"></audio>
+</section>
+<section class="deck right" id="deckB">
+<div class="deckhead"><div class="deckname">02 / DECK B</div><div class="status" id="statusB">READY</div></div>
+<label class="drop" for="fileB"><strong>＋ TRACK LADEN</strong><small>MP3, WAV, OGG · Datei auswählen oder hier ablegen</small></label><input id="fileB" type="file" accept="audio/*">
+<div class="track"><div class="trackname" id="nameB">Kein Track geladen</div><div class="time" id="timeB">00:00 / 00:00</div></div>
+<div class="wave" id="waveB"></div><input class="progress" id="seekB" type="range" min="0" max="1000" value="0">
+<div class="transport"><button class="btn main" id="playB">▶ PLAY</button><button class="btn" id="cueB">CUE</button><button class="btn" id="stopB">■ STOP</button></div>
+<div class="metrics"><div class="metric"><label>BPM</label><input id="bpmB" type="number" min="40" max="240" value="120"></div><div class="metric"><label>Pitch</label><input id="pitchB" type="number" value="0" step=".1" min="-16" max="16"></div><div class="metric"><label>Speed</label><input id="speedB" value="100%" readonly></div></div>
+<div class="controls">
+<div class="control"><label>Bass <span class="val" id="bassBv">0 dB</span></label><input id="bassB" type="range" min="-12" max="12" value="0"></div>
+<div class="control"><label>Mid <span class="val" id="midBv">0 dB</span></label><input id="midB" type="range" min="-12" max="12" value="0"></div>
+<div class="control"><label>Treble <span class="val" id="trebleBv">0 dB</span></label><input id="trebleB" type="range" min="-12" max="12" value="0"></div>
+</div>
+<div class="lyrics"><label>TRACK B · NOTIZEN / SONGTEXT</label><textarea placeholder="Hier Text oder Notizen zu Track B eintragen …"></textarea></div>
+<audio id="audioB" preload="metadata"></audio>
+</section>
+</div>
+<section class="mixer"><div class="mixhead"><h2>MASTER MIXER</h2><span class="status">LIVE MIX</span></div>
+<div class="mixrow"><div class="master"><span>MASTER</span><input id="master" type="range" min="0" max="100" value="85"></div><div class="cross"><div style="font-size:11px;letter-spacing:.14em;margin-bottom:8px">CROSSFADER</div><input id="cross" type="range" min="0" max="100" value="50"><small><span>DECK A</span><span>CENTER</span><span>DECK B</span></small></div><div class="master"><span>AUTO FADE</span><input id="fadeTime" type="range" min="2" max="20" value="6"><span id="fadeLabel">6 s</span><button class="btn" id="fadeBtn">FADE →</button></div></div>
+<div class="keys">TASTATUR: <kbd>Q</kbd>/<kbd>W</kbd> Play A/B · <kbd>A</kbd>/<kbd>S</kbd> Cue A/B · <kbd>←</kbd>/<kbd>→</kbd> Crossfader · <kbd>Space</kbd> Auto-Fade · <kbd>↑</kbd>/<kbd>↓</kbd> Master</div>
+</section>
+</main><footer>NEONDECK · Deine Musik bleibt auf deinem Gerät. Audio wird nicht hochgeladen.</footer>
+<script>
+const $=id=>document.getElementById(id);let ctx=null, decks={};
+function audioSetup(k){if(!ctx)ctx=new(window.AudioContext||window.webkitAudioContext)();const a=$('audio'+k);if(decks[k])return decks[k];const src=ctx.createMediaElementSource(a),low=ctx.createBiquadFilter(),mid=ctx.createBiquadFilter(),high=ctx.createBiquadFilter(),gain=ctx.createGain();low.type='lowshelf';low.frequency.value=180;mid.type='peaking';mid.frequency.value=1000;mid.Q.value=.8;high.type='highshelf';high.frequency.value=5000;src.connect(low).connect(mid).connect(high).connect(gain).connect(ctx.destination);decks[k]={a,gain,low,mid,high};return decks[k]}
+function fmt(s){if(!isFinite(s))return'00:00';return String(Math.floor(s/60)).padStart(2,'0')+':'+String(Math.floor(s%60)).padStart(2,'0')}
+function bars(k){const w=$('wave'+k);w.innerHTML='';for(let i=0;i<100;i++){const b=document.createElement('i');b.style.setProperty('--h',(12+Math.random()*78)+'%');w.append(b)}}
+['A','B'].forEach(k=>{bars(k);const a=$('audio'+k);$('file'+k).addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;a.src=URL.createObjectURL(f);$('name'+k).textContent=f.name;$('status'+k).textContent='LOADED';a.load()});
+const d=$('deck'+k);d.querySelector('.drop').addEventListener('dragover',e=>{e.preventDefault()});d.querySelector('.drop').addEventListener('drop',e=>{e.preventDefault();const f=e.dataTransfer.files[0];if(f&&f.type.startsWith('audio/')){a.src=URL.createObjectURL(f);$('name'+k).textContent=f.name;$('status'+k).textContent='LOADED';a.load()}});
+$('play'+k).onclick=async()=>{if(!a.src)return;audioSetup(k);await ctx.resume();if(a.paused){await a.play();$('play'+k).textContent='Ⅱ PAUSE';$('status'+k).textContent='PLAYING'}else{a.pause();$('play'+k).textContent='▶ PLAY';$('status'+k).textContent='PAUSED'}};
+$('cue'+k).onclick=()=>{a.pause();a.currentTime=0;$('play'+k).textContent='▶ PLAY'};
+$('stop'+k).onclick=()=>{a.pause();a.currentTime=0;$('play'+k).textContent='▶ PLAY';$('status'+k).textContent='STOPPED'};
+$('seek'+k).oninput=e=>{if(a.duration)a.currentTime=a.duration*e.target.value/1000};
+a.ontimeupdate=()=>{$('seek'+k).value=a.duration?1000*a.currentTime/a.duration:0;$('time'+k).textContent=fmt(a.currentTime)+' / '+fmt(a.duration);};
+a.onended=()=>{$('play'+k).textContent='▶ PLAY';$('status'+k).textContent='ENDED'};
+$('pitch'+k).oninput=()=>{const p=Number($('pitch'+k).value)||0;a.playbackRate=Math.max(.5,Math.min(1.5,1+p/100));$('speed'+k).value=Math.round(a.playbackRate*100)+'%'};
+['bass','mid','treble'].forEach((band,i)=>{$(band+k).oninput=()=>{const d=audioSetup(k),v=Number($(band+k).value);[d.low,d.mid,d.high][i].gain.value=v;$(band+k+'v').textContent=v+' dB'}});
+});
+function setMix(){const x=Number($('cross').value)/100;const a=decks.A,b=decks.B;if(a)a.gain.gain.value=Number($('master').value)/100*Math.cos(x*Math.PI/2);if(b)b.gain.gain.value=Number($('master').value)/100*Math.sin(x*Math.PI/2)}
+$('cross').oninput=setMix;$('master').oninput=setMix;$('fadeTime').oninput=()=>$('fadeLabel').textContent=$('fadeTime').value+' s';
+let fading=false;async function autoFade(){if(fading)return;fading=true;const start=Number($('cross').value),end=start<50?100:0,dur=Number($('fadeTime').value)*1000,steps=60;for(let i=1;i<=steps;i++){if(!fading)break;$('cross').value=start+(end-start)*i/steps;setMix();await new Promise(r=>setTimeout(r,dur/steps))}fading=false}
+$('fadeBtn').onclick=autoFade;
+document.addEventListener('keydown',e=>{if(e.target.matches('input,textarea'))return;const key=e.key.toLowerCase();if(key==='q')$('playA').click();if(key==='w')$('playB').click();if(key==='a')$('cueA').click();if(key==='s')$('cueB').click();if(e.code==='Space'){e.preventDefault();autoFade()}if(e.key==='ArrowLeft'){$('cross').value=Math.max(0,Number($('cross').value)-3);setMix()}if(e.key==='ArrowRight'){$('cross').value=Math.min(100,Number($('cross').value)+3);setMix()}if(e.key==='ArrowUp'){$('master').value=Math.min(100,Number($('master').value)+3);setMix()}if(e.key==='ArrowDown'){$('master').value=Math.max(0,Number($('master').value)-3);setMix()}});
+setMix();
+</script></body></html>
